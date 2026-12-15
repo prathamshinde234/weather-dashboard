@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyPulse · Live Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="clear-day">
+  <div id="fx" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <h1>Sky<span>Pulse</span></h1>
+      <div class="controls">
+        <div class="search" role="search">
+          <input id="q" type="text" placeholder="Search a city…" autocomplete="off" aria-label="City name">
+          <button id="go" aria-label="Search">Search</button>
+          <ul id="suggest" class="suggest" hidden></ul>
+        </div>
+        <button id="locate" class="icon-btn" title="Use my location" aria-label="Use my location">📍</button>
+        <button id="unit" class="icon-btn" title="Toggle °C / °F" aria-label="Toggle units">°C</button>
+      </div>
+    </header>
+
+    <div id="recent" class="chips"></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="loading" class="loading" hidden><div class="spinner"></div><p>Fetching live data…</p></div>
+
+    <section id="dash" hidden>
+      <div class="hero card">
+        <div>
+          <p id="place" class="place"></p>
+          <p id="clock" class="muted"></p>
+          <div id="temp" class="temp"></div>
+          <p id="cond" class="cond"></p>
+        </div>
+        <div id="icon" class="big-icon"></div>
+      </div>
+
+      <div id="metrics" class="metrics"></div>
+
+      <h2>Next 24 hours</h2>
+      <div id="hourly" class="scroller card"></div>
+
+      <h2>7-day forecast</h2>
+      <div id="daily" class="daily card"></div>
+    </section>
+
+    <section id="empty" class="empty card">
+      <p>🌍 Search any city to see live temperature, humidity and wind.</p>
+    </section>
+
+   
+
+  <script src="app.js"></script>
+</body>
+</html>
